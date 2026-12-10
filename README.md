@@ -1,5 +1,8 @@
 # DermFair-Mondrian: Skin-Tone Fairness & Mondrian Conformal Prediction Benchmark
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Try%20in%20Browser-0f766e?style=for-the-badge&logo=googlechrome&logoColor=white)](https://kh3aled.github.io/DermFair-Mondrian/)
+[![Hugging Face Space](https://img.shields.io/badge/🤗%20Hugging%20Face-Space-ffd21e?style=for-the-badge)](https://huggingface.co/spaces/KH3al3d3/DermFair-Mondrian)
+
 [![CI](https://github.com/KH3aled/DermFair-Mondrian/actions/workflows/ci.yml/badge.svg)](https://github.com/KH3aled/DermFair-Mondrian/actions/workflows/ci.yml)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Gradio 5](https://img.shields.io/badge/UI-Gradio%205-F97316)](https://www.gradio.app/)
@@ -7,6 +10,8 @@
 [![Seed 42](https://img.shields.io/badge/Reproducible-seed%3D42-0284c7)](scripts/run_fairness_audit.py)
 [![Extends DermCase-AI](https://img.shields.io/badge/Extends-DermCase--AI%20v0.1.0-0f766e)](https://doi.org/10.5281/zenodo.24998167)
 
+**Live Interactive Demo (No Install):** https://kh3aled.github.io/DermFair-Mondrian/  
+**Hugging Face Space Mirror:** https://huggingface.co/spaces/KH3al3d3/DermFair-Mondrian  
 **Author:** Dr Khaled Isa'f Abdalla Alazab (MBChB, MRes Experimental Medicine [Dermatology], MSc Cosmetic Medicine, PGDip AI in Health Care)  
 **Extends:** *DermCase AI — Educational Dermatology Case Prototype, v0.1.0* (Zenodo DOI: [10.5281/zenodo.24998167](https://doi.org/10.5281/zenodo.24998167))  
 **Clinical Governance & Limitations:** See the full [Clinical AI Model Card](docs/MODEL_CARD.md).
