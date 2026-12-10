@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+title: "DermFair-Mondrian — Skin-Tone Fairness & Mondrian Conformal Prediction Benchmark, v0.1.0"
+message: "If you use DermFair-Mondrian in your research or teaching, please cite it using the metadata below."
+type: software
+version: "0.1.0"
+date-released: "2026-12-09"
+license: MIT
+repository-code: "https://github.com/KH3aled/DermFair-Mondrian"
+authors:
+  - family-names: "Alazab"
+    given-names: "Khaled Isa'f Abdalla"
+    affiliation: "MBChB, MRes Experimental Medicine [Dermatology], MSc Cosmetic Medicine, PGDip AI in Health Care"
+keywords:
+  - clinical-ai
+  - dermatology
+  - mondrian-conformal-prediction
+  - algorithmic-fairness
+  - fitzpatrick-skin-type
+  - monk-skin-tone
+  - calibration
+  - decision-curve-analysis
+references:
+  - type: software
+    title: "DermCase AI — Educational Dermatology Case Prototype, v0.1.0"
+    authors:
+      - family-names: "Alazab"
+        given-names: "Khaled Isa'f Abdalla"
+    doi: "10.5281/zenodo.24998167"
+    year: 2026
+abstract: >-
+  DermFair-Mondrian is a reproducible research benchmark and algorithmic fairness
+  evaluation suite comparing marginal split-conformal prediction against
+  subgroup-conditional Mondrian conformal prediction and subgroup-aware
+  temperature scaling across Fitzpatrick (I-VI) and Monk Skin Tone (MST 1-10)
+  strata, extending DermCase AI v0.1.0 (DOI: 10.5281/zenodo.24998167).

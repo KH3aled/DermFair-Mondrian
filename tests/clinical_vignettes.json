@@ -1,0 +1,62 @@
+[
+  {
+    "vignette_id": "VIG-01",
+    "title": "Subungual Acral Lentiginous Melanoma (FST VI / MST 9)",
+    "clinical_summary": "Longitudinal melanonychia with Hutchinson sign on right hallux nail in a 62-year-old Fitzpatrick VI patient.",
+    "fitzpatrick": 6,
+    "monk_skin_tone": 9,
+    "true_label": "High-Risk",
+    "raw_logits": [1.35, 0.95, 0.72],
+    "clinical_harm_note": "Overconfident light-skin-biased classifier under-estimates High-Risk probability; Mondrian widens the set to include High-Risk and forces clinician review."
+  },
+  {
+    "vignette_id": "VIG-02",
+    "title": "Pigmented Basal Cell Carcinoma (FST V / MST 8)",
+    "clinical_summary": "Pearly, hyperpigmented nodule on left malar cheek in a 58-year-old Fitzpatrick V patient mimicking benign naevus on macro view.",
+    "fitzpatrick": 5,
+    "monk_skin_tone": 8,
+    "true_label": "High-Risk",
+    "raw_logits": [0.90, 1.15, 0.82],
+    "clinical_harm_note": "Pigmented BCC in darker skin frequently mimics benign seborrhoeic keratosis or naevus; safe abstention prevents false reassurance."
+  },
+  {
+    "vignette_id": "VIG-03",
+    "title": "Plantar Acral Pigmented Lesion (FST V / MST 8)",
+    "clinical_summary": "7 mm asymmetric pigmented macule on sole of foot in a 54-year-old Fitzpatrick V patient with ambiguous furrow/ridge pattern.",
+    "fitzpatrick": 5,
+    "monk_skin_tone": 8,
+    "true_label": "Atypical",
+    "raw_logits": [1.10, 1.05, -0.35],
+    "clinical_harm_note": "Acral lesions in MST 7-10 require polarized dermoscopy and clinician review rather than confident single-label discharge."
+  },
+  {
+    "vignette_id": "VIG-04",
+    "title": "Amelanotic Nodular Melanoma (FST I / MST 1)",
+    "clinical_summary": "Rapidly growing pink firm papule on forearm in a 68-year-old Fitzpatrick I patient lacking classic pigment network.",
+    "fitzpatrick": 1,
+    "monk_skin_tone": 1,
+    "true_label": "High-Risk",
+    "raw_logits": [0.35, 1.02, 1.08],
+    "clinical_harm_note": "Amelanotic lesions show reduced pigment-network cues; set-valued output {Atypical, High-Risk} ensures expedited review."
+  },
+  {
+    "vignette_id": "VIG-05",
+    "title": "Irritated Seborrhoeic Keratosis Mimic (FST II / MST 2)",
+    "clinical_summary": "Well-demarcated stuck-on pigmented plaque on upper back in a 61-year-old Fitzpatrick II patient with mild trauma crusting.",
+    "fitzpatrick": 2,
+    "monk_skin_tone": 2,
+    "true_label": "Benign",
+    "raw_logits": [2.95, -0.25, -1.80],
+    "clinical_harm_note": "Confident benign presentation in well-calibrated FST II stratum remains singleton {Benign}, avoiding unnecessary 2WW over-referral."
+  },
+  {
+    "vignette_id": "VIG-06",
+    "title": "Dysplastic Naevus on Trunk (FST IV / MST 6)",
+    "clinical_summary": "8 mm variegated macule on torso in a 46-year-old Fitzpatrick IV patient with mild border irregularity.",
+    "fitzpatrick": 4,
+    "monk_skin_tone": 6,
+    "true_label": "Atypical",
+    "raw_logits": [0.75, 1.55, 0.30],
+    "clinical_harm_note": "Intermediate phototype (MST 4-6) borderline lesion triggers routine teledermatology review."
+  }
+]

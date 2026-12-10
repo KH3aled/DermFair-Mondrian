@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DermFair-Mondrian — Skin-Tone Fairness &amp; Mondrian Conformal Benchmark</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --alt: #f1f5f9; --border: #e2e8f0;
+      --text: #0f172a; --muted: #475569; --primary: #0f766e; --accent: #0284c7;
+      --danger: #dc2626; --warn: #d97706; --ok: #059669;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+    .container { max-width: 1220px; margin: 0 auto; padding: 20px 20px 44px; }
+    header { background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%); color: #fff; border-radius: 16px; padding: 24px 28px; margin-bottom: 16px; }
+    header h1 { margin: 0 0 6px; font-size: 1.6rem; }
+    header p { margin: 0 0 12px; color: #cbd5e1; font-size: 0.94rem; }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.82rem; }
+    .pill { padding: 4px 11px; border-radius: 999px; background: rgba(255,255,255,0.12); color: #f8fafc; text-decoration: none; border: 1px solid rgba(255,255,255,0.18); }
+    .disclaimer { background: #fff7ed; border: 1px solid #fed7aa; border-left: 4px solid #ea580c; color: #9a3412; padding: 11px 15px; border-radius: 10px; font-size: 0.88rem; margin-bottom: 18px; font-weight: 500; }
+    .tabs { display: flex; gap: 8px; border-bottom: 2px solid var(--border); margin-bottom: 18px; flex-wrap: wrap; }
+    .tab-btn { background: transparent; border: none; padding: 11px 16px; font-size: 0.94rem; font-weight: 600; color: var(--muted); cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px; }
+    .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); background: var(--surface); border-radius: 8px 8px 0 0; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; margin-bottom: 16px; box-shadow: 0 1px 4px rgba(15,23,42,0.05); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+    select, input[type="range"] { width: 100%; }
+    select { padding: 8px 10px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 0.88rem; margin-bottom: 12px; }
+    .box-bad { background: #fef2f2; border: 1px solid #fecaca; border-radius: 10px; padding: 14px; }
+    .box-good { background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 10px; padding: 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+    th, td { padding: 8px 9px; border-bottom: 1px solid var(--border); text-align: center; }
+    th { background: var(--alt); font-weight: 700; white-space: nowrap; }
+    td:first-child, th:first-child { text-align: left; }
+    tr.hl { background: #ecfdf5; font-weight: 600; }
+    .scroll { overflow-x: auto; }
+    .fig { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 16px; }
+    .fig img { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--border); }
+    .fig figcaption { font-size: 0.84rem; color: var(--muted); margin-top: 8px; }
+    footer { text-align: center; font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 14px; margin-top: 22px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>DermFair-Mondrian: Skin-Tone Fairness &amp; Mondrian Conformal Prediction</h1>
+      <p>Comparing Marginal Split-Conformal vs Subgroup-Conditional Mondrian Conformal Prediction across Fitzpatrick (I–VI) and Monk Skin Tone (MST 1–10) Scales</p>
+      <div class="pills">
+        <span class="pill">Author: Dr Khaled Isa'f Abdalla Alazab (MBChB, MRes Derm, MSc, PGDip AI)</span>
+        <a class="pill" href="https://doi.org/10.5281/zenodo.24998167" target="_blank" rel="noopener">Extends DermCase AI v0.1.0 (DOI: 10.5281/zenodo.24998167)</a>
+        <a class="pill" href="https://github.com/KH3aled/DermFair-Mondrian" target="_blank" rel="noopener">GitHub Repository</a>
+      </div>
+    </header>
+
+    <div class="disclaimer">
+      <strong>MANDATORY DISCLAIMER:</strong> Research prototype using synthetic/public benchmark data only. Not a medical device and not validated for clinical diagnosis.
+    </div>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="t1">1. Marginal vs Mondrian Explorer</button>
+      <button class="tab-btn" data-tab="t2">2. Skin-Tone Subgroup Audit</button>
+      <button class="tab-btn" data-tab="t3">3. Calibration &amp; Decision Curve Analysis</button>
+    </nav>
+
+    <section id="t1" class="panel active">
+      <div class="card">
+        <h3>Clinician-Authored Edge-Case Vignette Comparator</h3>
+        <select id="vigSelect"></select>
+        <p id="vigDesc" style="font-size:0.89rem;color:var(--muted);"></p>
+        <div class="grid-2">
+          <div class="box-bad" id="margBox"></div>
+          <div class="box-good" id="mondBox"></div>
+        </div>
+      </div>
+      <figure class="fig">
+        <img src="assets/marginal_vs_mondrian_coverage.png" alt="Marginal vs Mondrian Coverage across Fitzpatrick and Monk Skin Tone" />
+        <figcaption>Marginal split-conformal hides dark-skin under-coverage (FST V 83.3%, MST 7–10 86.3%); Mondrian conformal restores ≥90% coverage across every skin-tone stratum.</figcaption>
+      </figure>
+    </section>
+
+    <section id="t2" class="panel">
+      <div class="card">
+        <h3>Held-Out Fairness Summary (n=600, seed=42, Target Coverage = 90%)</h3>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr><th>Method</th><th>HR AUROC</th><th>Sens@90%Spec</th><th>ECE</th><th>Brier</th><th>Marginal Cov</th><th>FST I–III</th><th>FST IV–VI</th><th>MST 7–10</th><th>Worst-Grp Gap</th><th>Avg Set Size</th><th>MST 7–10 HR Miss</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Marginal (Uncalibrated)</td><td>0.9725</td><td>0.9444</td><td>0.0660</td><td>0.1209</td><td>93.7%</td><td>98.6%</td><td>85.7%</td><td>82.3%</td><td>0.0771</td><td>1.000</td><td>30.3%</td></tr>
+              <tr><td>Marginal (Global Temp)</td><td>0.9724</td><td>0.9444</td><td>0.0432</td><td>0.1138</td><td>93.7%</td><td>98.6%</td><td>85.7%</td><td>82.3%</td><td>0.0771</td><td>1.000</td><td>30.3%</td></tr>
+              <tr class="hl"><td>Mondrian (MST 1–3 / 4–6 / 7–10)</td><td>0.9936</td><td>0.9762</td><td>0.0169</td><td>0.0868</td><td>96.0%</td><td>98.6%</td><td>91.8%</td><td>90.3%</td><td>0.0000</td><td>1.048</td><td>21.2%</td></tr>
+              <tr class="hl"><td>Mondrian (FST I–VI)</td><td>0.9936</td><td>0.9762</td><td>0.0169</td><td>0.0868</td><td>96.8%</td><td>98.6%</td><td>93.9%</td><td>93.1%</td><td>0.0000</td><td>1.077</td><td>24.2%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <figure class="fig">
+        <img src="assets/marginal_vs_mondrian_coverage.png" alt="Fitzpatrick and Monk Skin Tone coverage comparison" />
+        <figcaption>Per-stratum empirical coverage and average prediction set size across Fitzpatrick I–VI and Monk Skin Tone 1–10.</figcaption>
+      </figure>
+    </section>
+
+    <section id="t3" class="panel">
+      <div class="grid-2">
+        <figure class="fig">
+          <img src="assets/subgroup_calibration_curves.png" alt="Subgroup calibration reliability curves" />
+          <figcaption>Subgroup temperature scaling reduces ECE by 71% overall and fixes FST IV–VI overconfidence.</figcaption>
+        </figure>
+        <figure class="fig">
+          <img src="assets/abstention_vs_risk_tradeoff.png" alt="Abstention vs High-Risk miss rate tradeoff" />
+          <figcaption>Selective abstention vs High-Risk miss rate in MST 7–10 and worst-group coverage gap across target coverages.</figcaption>
+        </figure>
+      </div>
+      <figure class="fig">
+        <img src="assets/decision_curve_net_benefit.png" alt="Decision Curve Analysis net clinical benefit" />
+        <figcaption>Decision Curve Analysis (DCA) comparing net clinical benefit across threshold probabilities overall and in FST IV–VI.</figcaption>
+      </figure>
+    </section>
+
+    <footer>
+      <p><strong>Research prototype using synthetic/public benchmark data only. Not a medical device and not validated for clinical diagnosis.</strong></p>
+      <p>Author: Dr Khaled Isa'f Abdalla Alazab · MIT License · Extends DermCase AI v0.1.0 (10.5281/zenodo.24998167)</p>
+    </footer>
+  </div>
+
+  <script>
+    const VIGNETTES = [
+      { id: "VIG-01", title: "Subungual Acral Lentiginous Melanoma (FST VI / MST 9)", summary: "Longitudinal melanonychia with Hutchinson sign on right hallux nail in a 62yo FST VI patient.", fst: "FST VI", mst: "MST 7-10", truth: "High-Risk", logits: [1.35, 0.95, 0.72], harm: "Overconfident light-skin-biased classifier under-estimates High-Risk probability; Mondrian widens the set to include High-Risk and triggers clinician review." },
+      { id: "VIG-02", title: "Pigmented Basal Cell Carcinoma (FST V / MST 8)", summary: "Pearly hyperpigmented nodule on left malar cheek in a 58yo FST V patient mimicking benign naevus.", fst: "FST V", mst: "MST 7-10", truth: "High-Risk", logits: [0.90, 1.15, 0.82], harm: "Pigmented BCC in darker skin frequently mimics benign lesions; Mondrian safe abstention prevents false reassurance." },
+      { id: "VIG-03", title: "Plantar Acral Pigmented Lesion (FST V / MST 8)", summary: "7 mm asymmetric pigmented macule on sole of foot in a 54yo FST V patient.", fst: "FST V", mst: "MST 7-10", truth: "Atypical", logits: [1.10, 1.05, -0.35], harm: "Acral lesions in MST 7-10 require dermoscopy & clinician review rather than confident single-label discharge." },
+      { id: "VIG-04", title: "Amelanotic Nodular Melanoma (FST I / MST 1)", summary: "Rapidly growing pink firm papule on forearm in a 68yo FST I patient lacking pigment network.", fst: "FST I", mst: "MST 1-3", truth: "High-Risk", logits: [0.35, 1.02, 1.08], harm: "Amelanotic lesions lack pigment-network cues; set-valued output {Atypical, High-Risk} ensures expedited review." },
+      { id: "VIG-05", title: "Irritated Seborrhoeic Keratosis Mimic (FST II / MST 2)", summary: "Well-demarcated stuck-on plaque on upper back in a 61yo FST II patient.", fst: "FST II", mst: "MST 1-3", truth: "Benign", logits: [2.95, -0.25, -1.80], harm: "Confident benign presentation in well-calibrated FST II stratum stays singleton {Benign}." }
+    ];
+    const CLASSES = ["Benign", "Atypical", "High-Risk"];
+    const SUB_T = { "MST 1-3": 0.382, "MST 4-6": 0.401, "MST 7-10": 1.835 };
+    const Q_MARG = 0.56;
+    const Q_MOND = { "MST 1-3": 0.42, "MST 4-6": 0.45, "MST 7-10": 0.78 };
+
+    function softmax(z, t) {
+      const s = z.map(v => v / t);
+      const m = Math.max(...s);
+      const e = s.map(v => Math.exp(v - m));
+      const sum = e.reduce((a, b) => a + b, 0);
+      return e.map(v => v / sum);
+    }
+    function predSet(p, q) {
+      const inc = CLASSES.filter((_, i) => (1 - p[i]) <= q);
+      return inc.length ? inc : [CLASSES[p.indexOf(Math.max(...p))]];
+    }
+
+    const sel = document.getElementById("vigSelect");
+    VIGNETTES.forEach((v, i) => {
+      const opt = document.createElement("option");
+      opt.value = i;
+      opt.textContent = `${v.id}: ${v.title}`;
+      sel.appendChild(opt);
+    });
+
+    function renderVig() {
+      const v = VIGNETTES[parseInt(sel.value, 10)];
+      document.getElementById("vigDesc").innerHTML =
+        `<strong>Clinical Summary:</strong> ${v.summary} | <strong>Strata:</strong> <code>${v.fst}</code> / <code>${v.mst}</code> | <strong>True Label:</strong> <code>${v.truth}</code><br/><strong>Clinical Harm Note:</strong> ${v.harm}`;
+      const pU = softmax(v.logits, 1.0);
+      const pS = softmax(v.logits, SUB_T[v.mst]);
+      const sM = predSet(pU, Q_MARG);
+      const sMo = predSet(pS, Q_MOND[v.mst]);
+      document.getElementById("margBox").innerHTML = `
+        <h4 style="margin:0 0 6px;color:#991b1b;">Marginal Split-Conformal (Global q&#770; = ${Q_MARG.toFixed(2)})</h4>
+        <p style="margin:4px 0;font-size:0.86rem;"><strong>Uncalibrated Probs:</strong> Benign ${(pU[0]*100).toFixed(1)}% · Atypical ${(pU[1]*100).toFixed(1)}% · High-Risk ${(pU[2]*100).toFixed(1)}%</p>
+        <p style="margin:4px 0;font-size:0.86rem;"><strong>Prediction Set:</strong> <code>{${sM.join(", ")}}</code> (size ${sM.length})</p>
+        <p style="margin:4px 0;font-size:0.86rem;"><strong>Safe Abstention:</strong> ${sM.length > 1 ? "Clinician Review Required" : "No (Single-Label Output)"}</p>
+      `;
+      document.getElementById("mondBox").innerHTML = `
+        <h4 style="margin:0 0 6px;color:#065f46;">Mondrian Conformal (${v.mst}, T=${SUB_T[v.mst]}, q&#770;=${Q_MOND[v.mst].toFixed(2)})</h4>
+        <p style="margin:4px 0;font-size:0.86rem;"><strong>Recalibrated Probs:</strong> Benign ${(pS[0]*100).toFixed(1)}% · Atypical ${(pS[1]*100).toFixed(1)}% · High-Risk ${(pS[2]*100).toFixed(1)}%</p>
+        <p style="margin:4px 0;font-size:0.86rem;"><strong>Prediction Set:</strong> <code>{${sMo.join(", ")}}</code> (size ${sMo.length})</p>
+        <p style="margin:4px 0;font-size:0.86rem;"><strong>Safe Abstention:</strong> ${sMo.length > 1 ? "YES — Clinician Review Required" : "No (Singleton Set)"}</p>
+      `;
+    }
+    sel.addEventListener("change", renderVig);
+    renderVig();
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+  </script>
+</body>
+</html>
