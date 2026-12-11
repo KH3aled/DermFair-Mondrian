@@ -3,7 +3,8 @@ title: "DermFair-Mondrian: Group-Conditional Conformal Calibration & Skin-Tone F
 message: "If you use DermFair-Mondrian in your research or teaching, please cite it using the metadata below."
 type: software
 version: "0.1.0"
-date-released: "2026-12-09"
+doi: "10.5281/zenodo.25095624"
+date-released: "2026-12-11"
 license: MIT
 repository-code: "https://github.com/KH3aled/DermFair-Mondrian"
 authors:

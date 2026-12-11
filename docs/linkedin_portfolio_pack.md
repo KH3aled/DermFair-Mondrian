@@ -33,6 +33,7 @@ Update my LinkedIn profile and prepare two scheduled posts (5–7 days apart) sh
 - **Live Demo:** https://kh3aled.github.io/DermFair-Mondrian/
 - **Hugging Face Space:** https://huggingface.co/spaces/KH3al3d3/DermFair-Mondrian
 - **GitHub:** https://github.com/KH3aled/DermFair-Mondrian
+- **Zenodo DOI:** https://doi.org/10.5281/zenodo.25095624 (`10.5281/zenodo.25095624`)
 - **Description (for LinkedIn Projects):**
   > Reproducible algorithmic fairness and uncertainty quantification benchmark extending DermCase AI v0.1.0 (DOI: 10.5281/zenodo.24998167). Compares marginal split-conformal prediction against subgroup-conditional Mondrian conformal prediction and per-subgroup temperature scaling across Fitzpatrick (I–VI) and Monk Skin Tone (MST 1–10) strata, with Decision Curve Analysis (DCA) and --data-dir hooks for DDI, Fitzpatrick17k, and Google SCIN. Eliminated worst-group under-coverage (gap 0.0771 -> 0.0000; MST 7–10 coverage 82.3% -> 90.3%) and cut ECE by 74% (0.0660 -> 0.0169) on the offline benchmark (seed=42, n=600). Research prototype using synthetic/public benchmark data only. Not a medical device and not validated for clinical diagnosis.
 

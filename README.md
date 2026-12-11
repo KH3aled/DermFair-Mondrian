@@ -4,6 +4,7 @@
 [![Hugging Face Space](https://img.shields.io/badge/🤗%20Hugging%20Face-Space-ffd21e?style=for-the-badge)](https://huggingface.co/spaces/KH3al3d3/DermFair-Mondrian)
 
 [![CI](https://github.com/KH3aled/DermFair-Mondrian/actions/workflows/ci.yml/badge.svg)](https://github.com/KH3aled/DermFair-Mondrian/actions/workflows/ci.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25095624.svg)](https://doi.org/10.5281/zenodo.25095624)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Gradio 5](https://img.shields.io/badge/UI-Gradio%205-F97316)](https://www.gradio.app/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-059669.svg)](LICENSE)
@@ -109,12 +110,15 @@ make demo          # or: python app.py
 
 ## Citation
 
+**DOI:** [10.5281/zenodo.25095624](https://doi.org/10.5281/zenodo.25095624) *(Concept DOI for all versions: [10.5281/zenodo.25095623](https://doi.org/10.5281/zenodo.25095623))*
+
 ```bibtex
 @software{alazab2026dermfair,
   author       = {Alazab, Khaled Isa'f Abdalla},
-  title        = {{DermFair-Mondrian — Skin-Tone Fairness \& Mondrian Conformal Prediction Benchmark, v0.1.0}},
+  title        = {{DermFair-Mondrian: Group-Conditional Conformal Calibration \& Skin-Tone Fairness Benchmark}},
   year         = {2026},
   version      = {0.1.0},
+  doi          = {10.5281/zenodo.25095624},
   url          = {https://github.com/KH3aled/DermFair-Mondrian},
   license      = {MIT}
 }
