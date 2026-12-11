@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "DermFair-Mondrian — Skin-Tone Fairness & Mondrian Conformal Prediction Benchmark, v0.1.0"
+title: "DermFair-Mondrian: Group-Conditional Conformal Calibration & Skin-Tone Fairness Benchmark"
 message: "If you use DermFair-Mondrian in your research or teaching, please cite it using the metadata below."
 type: software
 version: "0.1.0"
